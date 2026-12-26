@@ -71,7 +71,7 @@ setInterval(()=>{const e=document.getElementById('tm');if(e)e.textContent=fmt()}
 const L=[..."הכולבתנועה"],box=document.getElementById('box'),locks=document.getElementById('locks');
 let i=0,errs=0;
 const drawLocks=()=>locks.innerHTML=L.map((l,k)=>`<span class="${k<i?'on':''}">${k<i?l:'🔒'}</span>`).join('');
-function intro(){i=errs=0;drawLocks();box.innerHTML=`<h2>התעלומה</h2>${pic('start','המעבדה הנעולה של פרופסור אדי')}<p>אתמול פרופסור אֵדִי צעק ״גיליתי!״, ופוף… נעלם. נשארו רק חלוק, כפכף אחד וכוס תה מהבילה. דלת המעבדה ננעלה בעשרה מנעולים, והאוגר שלו, מולקולה, מסרב למסור עדות.</p><p><b>המשימה:</b> לפתוח את המנעולים, לאסוף אות מכל אחד ולגלות את סיסמת היציאה.</p><button id="go">אנחנו בפנים! 🚪</button>`;go.onclick=()=>{t0=Date.now();ask()}}
+function intro(){i=errs=0;drawLocks();box.innerHTML=`<h2>התעלומה</h2>${pic('start','המעבדה הנעולה של פרופסור אדי')}<p>לפני כמה דקות פרופסור אֵדִי צעק ״גיליתי!״, ופוף… נעלם. נשארו רק חלוק, כפכף אחד וכוס תה מהבילה. דלת המעבדה ננעלה בעשרה מנעולים, והאוגר שלו, מולקולה, מסרב למסור עדות.</p><p><b>המשימה:</b> לפתוח את המנעולים, לאסוף אות מכל אחד ולגלות את סיסמת היציאה.</p><button id="go">אנחנו בפנים! 🚪</button>`;go.onclick=()=>{t0=Date.now();ask()}}
 function ask(){const q=Q[i],o=q.slice(2,6).sort(()=>Math.random()-.5);
 box.innerHTML=`<div>מנעול ${i+1} מתוך 10 · ⏱️ <span id="tm">${fmt()}</span></div><h2>${q[0]}</h2>${i===4?pic('ball','כדור מתכת מחומם בטבעת, והאוגר תוהה'):i===9?pic('secret','תיבה שכתוב עליה חומר סודי'):''}<p><b>${q[1]}</b></p><div id="os"></div><p><button id="h">💡 רמז</button></p><div class="fb" id="fb"></div>`;
 o.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{
